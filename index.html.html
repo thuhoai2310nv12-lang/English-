@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEB HỌC TIẾNG ANH - Lộ trình 45 ngày từ A1 lên B1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 50%, #fffbeb 100%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+
+    /* Thanh trượt ngang rõ ràng, thẳng hàng nằm bên trái */
+    .horizontal-scroll-bar {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-bottom: 6px;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #0284c7 #e2e8f0;
+    }
+    .horizontal-scroll-bar::-webkit-scrollbar {
+      height: 7px;
+      display: block;
+    }
+    .horizontal-scroll-bar::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    .horizontal-scroll-bar::-webkit-scrollbar-thumb {
+      background: #0284c7;
+      border-radius: 9999px;
+    }
+    .horizontal-scroll-bar::-webkit-scrollbar-thumb:hover {
+      background: #0369a1;
+    }
+
+    .nav-pill.active {
+      background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+    .nav-admin.active {
+      background: linear-gradient(135deg, #e11d48 0%, #f59e0b 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
+    }
+
+    .soft-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #e2e8f0;
+      border-radius: 1.25rem;
+      box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .soft-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.1);
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden antialiased">
+
+  <!-- Thanh điều hướng phía trên -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-sm w-full max-w-full overflow-x-hidden">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+
+        <!-- Tên ứng dụng & nút nhanh trên màn hình nhỏ -->
+        <div class="flex items-center justify-between gap-2 min-w-0 shrink-0">
+          <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="switchSection('roadmap')">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 via-teal-400 to-amber-400 flex items-center justify-center text-white text-lg font-black shadow shrink-0">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm sm:text-lg font-black bg-gradient-to-r from-sky-600 to-emerald-600 bg-clip-text text-transparent truncate">
+                WEB HỌC TIẾNG ANH
+              </div>
+              <div class="text-[11px] font-bold text-amber-600 flex items-center gap-1 truncate">
+                <i class="fa-solid fa-rocket shrink-0"></i>
+                <span class="truncate">Lộ trình 45 ngày từ A1 lên B1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+            <span id="scoreMobile" class="bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold px-2.5 py-1 rounded-full whitespace-nowrap">
+              0 điểm
+            </span>
+            <button onclick="switchSection('admin')" class="bg-rose-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow whitespace-nowrap">
+              Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- Thanh menu nằm ngang, canh trái, có thanh kéo trượt rõ ràng -->
+        <div class="w-full lg:flex-1 min-w-0">
+          <nav id="mainNavBar" class="horizontal-scroll-bar" aria-label="Điều hướng chính">
+            <button type="button" data-sec="roadmap" onclick="switchSection('roadmap')" class="nav-pill active shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-sky-50 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-map-location-dot"></i> Lộ trình 45 Ngày
+            </button>
+            <button type="button" data-sec="topics" onclick="switchSection('topics')" class="nav-pill shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-sky-50 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-book-open"></i> 38 Chủ đề A1
+            </button>
+            <button type="button" data-sec="ipa" onclick="switchSection('ipa')" class="nav-pill shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-sky-50 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-microphone-lines"></i> Phát âm IPA
+            </button>
+            <button type="button" data-sec="games" onclick="switchSection('games')" class="nav-pill shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-sky-50 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-gamepad"></i> Nghe & Trò chơi
+            </button>
+            <button type="button" data-sec="admin" onclick="switchSection('admin')" class="nav-pill nav-admin shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-sliders"></i> Quản trị (Admin)
+            </button>
+          </nav>
+        </div>
+
+        <!-- Tốc độ đọc & Điểm số trên màn hình lớn -->
+        <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+          <select id="voiceSpeed" class="bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold px-3 py-1.5 rounded-full focus:outline-none cursor-pointer">
+            <option value="0.75">Chậm (0.75x)</option>
+            <option value="0.95" selected>Chuẩn (1.0x)</option>
+            <option value="1.15">Nhanh (1.15x)</option>
+          </select>
+          <div class="bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold px-3.5 py-1.5 rounded-full flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-trophy text-amber-500"></i>
+            <span id="scoreDesktop">0 điểm</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Thông báo nổi nhẹ nhàng (không dùng alert) -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-emerald-400 text-base shrink-0"></i>
+    <span id="toastText">Đã cập nhật!</span>
+  </div>
+
+  <!-- Nội dung chính -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7 w-full max-w-full overflow-x-hidden">
+
+    <!-- ==================== 1. LỘ TRÌNH 45 NGÀY ==================== -->
+    <section id="sec-roadmap" class="space-y-6">
+      <div class="rounded-3xl bg-gradient-to-r from-sky-600 via-teal-500 to-emerald-500 text-white p-5 sm:p-8 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-block bg-white/20 backdrop-blur-sm text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+              Lộ trình tăng tốc • 6 Giai đoạn
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-black leading-tight">
+              Chinh phục 45 Ngày Từ A1 Lên B1
+            </h1>
+            <p class="text-sm sm:text-base text-sky-50 font-medium leading-relaxed">
+              Nhấn vào từng giai đoạn bên dưới để mở ngay bài học từ vựng, cấu trúc câu mẫu, nghe đọc phát âm và luyện tập thực tế.
+            </p>
+          </div>
+          <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4 sm:p-5 shrink-0 min-w-[200px]">
+            <div class="text-xs font-bold uppercase text-sky-100">Tiến độ lộ trình</div>
+            <div id="roadmapProgressText" class="text-2xl sm:text-3xl font-black mt-1">0 / 6 Giai đoạn</div>
+            <div class="w-full bg-white/25 h-2.5 rounded-full mt-3 overflow-hidden">
+              <div id="roadmapProgressBar" class="bg-amber-300 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khung bài học chi tiết khi chọn 1 giai đoạn -->
+      <div id="stageLessonPanel" class="hidden soft-card p-5 sm:p-7 border-2 border-sky-300 bg-white space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span id="lessonStageTag" class="inline-block bg-sky-100 text-sky-800 text-xs font-extrabold px-3 py-1 rounded-full"></span>
+            <h2 id="lessonStageTitle" class="text-xl sm:text-2xl font-black text-slate-900 mt-1.5"></h2>
+            <p id="lessonStageGoal" class="text-sm text-slate-600 mt-1"></p>
+          </div>
+          <button onclick="closeStageLesson()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold flex items-center gap-1.5">
+            <i class="fa-solid fa-xmark"></i> Đóng bài học
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Từ vựng & cụm từ trọng tâm của giai đoạn -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-black uppercase tracking-wide text-teal-700 flex items-center gap-2">
+              <i class="fa-solid fa-volume-high"></i> Từ vựng & cụm từ luyện đọc
+            </h3>
+            <div id="lessonVocabList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Mẫu câu & bài luyện phản xạ nhanh -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-black uppercase tracking-wide text-sky-700 flex items-center gap-2">
+              <i class="fa-solid fa-comments"></i> Mẫu câu giao tiếp & luyện tập
+            </h3>
+            <div id="lessonSentenceList" class="space-y-2.5"></div>
+            <div id="lessonPracticeBox" class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danh sách 6 giai đoạn -->
+      <div id="roadmapGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== 2. 38 CHỦ ĐỀ A1 & TỪ VỰNG ==================== -->
+    <section id="sec-topics" class="hidden space-y-6">
+      <div class="soft-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900">Kho 38 Chủ đề Ngữ pháp & Từ vựng A1–B1</h2>
+            <p class="text-sm text-slate-600 mt-0.5">Chọn chủ đề bất kỳ để mở bài học chi tiết, nghe phát âm và xem lưu ý phân biệt.</p>
+          </div>
+          <div class="relative w-full md:w-72">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
+            <input id="topicSearchInput" oninput="renderTopicsGrid()" type="text" placeholder="Tìm chủ đề hoặc từ khóa..."
+              class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-400" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="topicFilterBtns">
+          <button onclick="setTopicCategory('all')" data-cat="all" class="topic-cat-btn bg-sky-600 text-white px-3.5 py-1.5 rounded-xl text-xs font-extrabold">Tất cả</button>
+          <button onclick="setTopicCategory('Ngữ pháp')" data-cat="Ngữ pháp" class="topic-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-bold">Ngữ pháp</button>
+          <button onclick="setTopicCategory('Từ vựng')" data-cat="Từ vựng" class="topic-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-bold">Từ vựng</button>
+          <button onclick="setTopicCategory('Giao tiếp')" data-cat="Giao tiếp" class="topic-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-bold">Giao tiếp</button>
+        </div>
+      </div>
+
+      <!-- Khung chi tiết 1 chủ đề đang mở -->
+      <div id="topicDetailBox" class="hidden soft-card p-5 sm:p-7 border-2 border-teal-400 bg-white space-y-4">
+        <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <span id="detailTopicBadge" class="inline-block bg-teal-100 text-teal-800 text-xs font-extrabold px-3 py-1 rounded-full"></span>
+            <h3 id="detailTopicTitle" class="text-xl sm:text-2xl font-black text-slate-900 mt-1.5"></h3>
+          </div>
+          <button onclick="closeTopicDetail()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700">
+            <i class="fa-solid fa-xmark"></i> Đóng
+          </button>
+        </div>
+        <p id="detailTopicSummary" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+        <div id="detailTopicTip" class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-sm text-amber-950 font-medium"></div>
+        <div id="detailTopicExamples" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div id="topicsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== 3. PHÁT ÂM IPA ==================== -->
+    <section id="sec-ipa" class="hidden space-y-6">
+      <div class="soft-card p-5 sm:p-6">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900">Bảng Phát Âm IPA Chuẩn</h2>
+        <p class="text-sm text-slate-600 mt-1">Bấm vào từng thẻ âm để nghe đọc mẫu và xem hướng dẫn đặt lưỡi, khẩu hình miệng.</p>
+      </div>
+      <div id="ipaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== 4. NGHE & TRÒ CHƠI ==================== -->
+    <section id="sec-games" class="hidden space-y-6">
+      <div class="soft-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900">Luyện Phản Xạ & Đố Vui Từ Vựng</h2>
+            <p class="text-sm text-slate-600 mt-0.5">Nghe từ/câu tiếng Anh và chọn đáp án đúng để cộng điểm thưởng.</p>
+          </div>
+          <button onclick="loadNextQuiz()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-right"></i> Câu hỏi mới
+          </button>
+        </div>
+
+        <div id="quizContainer" class="p-5 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. QUẢN TRỊ VIÊN (ADMIN DASHBOARD) ==================== -->
+    <section id="sec-admin" class="hidden space-y-6">
+      <div class="soft-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <span class="inline-block bg-rose-100 text-rose-700 text-xs font-extrabold px-3 py-1 rounded-full">
+              Bảng điều khiển quản trị
+            </span>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-1.5">Quản trị Nội dung Gọn Gàng</h2>
+            <p class="text-sm text-slate-600">Chọn đúng từng mục bên dưới để thêm hoặc xóa nội dung mà không bị rối mắt.</p>
+          </div>
+          <button onclick="resetDefaultData()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold self-start md:self-auto">
+            <i class="fa-solid fa-arrow-rotate-left"></i> Khôi phục dữ liệu gốc
+          </button>
+        </div>
+
+        <!-- Các tab quản trị tách biệt rõ ràng -->
+        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+          <button onclick="switchAdminTab('admin-stages')" data-atab="admin-stages" class="admin-tab-btn bg-rose-600 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold">
+            1. Giai đoạn 45 Ngày
+          </button>
+          <button onclick="switchAdminTab('admin-topics')" data-atab="admin-topics" class="admin-tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold">
+            2. Chủ đề A1–B1
+          </button>
+          <button onclick="switchAdminTab('admin-ipa')" data-atab="admin-ipa" class="admin-tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold">
+            3. Âm IPA
+          </button>
+          <button onclick="switchAdminTab('admin-quiz')" data-atab="admin-quiz" class="admin-tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold">
+            4. Câu hỏi Đố vui
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Admin 1: Giai đoạn lộ trình -->
+      <div id="admin-stages" class="admin-panel soft-card p-5 sm:p-6 space-y-5">
+        <h3 class="text-base font-black text-slate-900">Thêm giai đoạn / bài học mới</h3>
+        <form onsubmit="handleAddStage(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="newStageName" required type="text" placeholder="Tên giai đoạn (VD: Giai đoạn 7)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="newStageDays" required type="text" placeholder="Thời gian (VD: Ngày 46 - 50)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="newStageTitle" required type="text" placeholder="Tiêu đề bài học" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="newStageGoal" required type="text" placeholder="Mục tiêu chính" class="md:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-xl py-2.5 px-4">
+            <i class="fa-solid fa-plus"></i> Thêm giai đoạn
+          </button>
+        </form>
+        <div id="adminStagesList" class="divide-y divide-slate-100 border border-slate-100 rounded-2xl overflow-hidden"></div>
+      </div>
+
+      <!-- Tab Admin 2: Chủ đề -->
+      <div id="admin-topics" class="admin-panel hidden soft-card p-5 sm:p-6 space-y-5">
+        <h3 class="text-base font-black text-slate-900">Thêm chủ đề ngữ pháp / từ vựng</h3>
+        <form onsubmit="handleAddTopic(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="newTopicTitle" required type="text" placeholder="Tên chủ đề (VD: Present Continuous)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <select id="newTopicCat" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+            <option value="Ngữ pháp">Ngữ pháp</option>
+            <option value="Từ vựng">Từ vựng</option>
+            <option value="Giao tiếp">Giao tiếp</option>
+          </select>
+          <input id="newTopicTip" type="text" placeholder="Mẹo ghi nhớ ngắn (tùy chọn)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="newTopicSummary" required type="text" placeholder="Nội dung tóm tắt bài học..." class="md:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-xl py-2.5 px-4">
+            <i class="fa-solid fa-plus"></i> Thêm chủ đề
+          </button>
+        </form>
+        <div id="adminTopicsList" class="divide-y divide-slate-100 border border-slate-100 rounded-2xl overflow-hidden"></div>
+      </div>
+
+      <!-- Tab Admin 3: Âm IPA -->
+      <div id="admin-ipa" class="admin-panel hidden soft-card p-5 sm:p-6 space-y-5">
+        <h3 class="text-base font-black text-slate-900">Thêm âm IPA luyện đọc</h3>
+        <form onsubmit="handleAddIPA(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <input id="newIpaSymbol" required type="text" placeholder="Ký hiệu (VD: /θ/)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="newIpaSample" required type="text" placeholder="Từ mẫu (VD: think)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="newIpaGuide" required type="text" placeholder="Cách đặt lưỡi / khẩu hình" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-xl py-2.5 px-4">
+            <i class="fa-solid fa-plus"></i> Thêm âm IPA
+          </button>
+        </form>
+        <div id="adminIpaList" class="divide-y divide-slate-100 border border-slate-100 rounded-2xl overflow-hidden"></div>
+      </div>
+
+      <!-- Tab Admin 4: Câu hỏi đố vui -->
+      <div id="admin-quiz" class="admin-panel hidden soft-card p-5 sm:p-6 space-y-5">
+        <h3 class="text-base font-black text-slate-900">Thêm câu hỏi trắc nghiệm</h3>
+        <form onsubmit="handleAddQuiz(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input id="newQuizPrompt" required type="text" placeholder="Câu hỏi hoặc từ cần nghe (VD: Chọn nghĩa của 'confident')" class="md:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="newQuizSpeak" type="text" placeholder="Từ/câu tiếng Anh để bấm nghe (VD: confident)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="newQuizCorrect" required type="text" placeholder="Đáp án đúng" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="newQuizWrong1" required type="text" placeholder="Đáp án nhiễu 1" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input id="newQuizWrong2" required type="text" placeholder="Đáp án nhiễu 2" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <button type="submit" class="md:col-span-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-xl py-2.5 px-4">
+            <i class="fa-solid fa-plus"></i> Thêm câu hỏi
+          </button>
+        </form>
+        <div id="adminQuizList" class="divide-y divide-slate-100 border border-slate-100 rounded-2xl overflow-hidden"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const INITIAL_DATA = {
+      score: 0,
+      completedStages: [],
+      stages: [
+        {
+          id: 'st-1',
+          stage: 'Giai đoạn 1',
+          days: 'Ngày 1 – 7',
+          title: 'Nền tảng A1 & Thì Hiện tại đơn',
+          goal: 'Làm quen giới thiệu bản thân, thói quen hằng ngày, động từ To Be và câu hỏi cơ bản.',
+          vocab: [
+            { en: 'daily routine', ipa: '/ˈdeɪli ruːˈtiːn/', vi: 'thói quen hằng ngày' },
+            { en: 'usually', ipa: '/ˈjuːʒuəli/', vi: 'thường xuyên' },
+            { en: 'colleague', ipa: '/ˈkɒliːɡ/', vi: 'đồng nghiệp' }
+          ],
+          sentences: [
+            { en: 'I usually wake up at 6:30 AM and drink coffee.', vi: 'Tôi thường thức dậy lúc 6h30 sáng và uống cà phê.' },
+            { en: 'She works at a friendly office near the park.', vi: 'Cô ấy làm việc ở một văn phòng thân thiện gần công viên.' }
+          ],
+          practice: {
+            question: 'Điền từ đúng: "He ___ tea every morning."',
+            options: ['drink', 'drinks', 'drinking'],
+            answer: 'drinks'
+          }
+        },
+        {
+          id: 'st-2',
+          stage: 'Giai đoạn 2',
+          days: 'Ngày 8 – 16',
+          title: 'Quá khứ đơn & Kể chuyện đời thường',
+          goal: 'Biết kể về sự kiện đã xảy ra, chuyến đi và trải nghiệm cuối tuần bằng thì Quá khứ đơn.',
+          vocab: [
+            { en: 'memorable trip', ipa: '/ˈmemərəbl trɪp/', vi: 'chuyến đi đáng nhớ' },
+            { en: 'arrived early', ipa: '/əˈraɪvd ˈɜːli/', vi: 'đến sớm' },
+            { en: 'delicious food', ipa: '/dɪˈlɪʃəs fuːd/', vi: 'món ăn ngon' }
+          ],
+          sentences: [
+            { en: 'We visited Da Nang last summer and took many photos.', vi: 'Chúng tôi đã đi Đà Nẵng mùa hè năm ngoái và chụp nhiều ảnh.' },
+            { en: 'Did you enjoy the movie yesterday evening?', vi: 'Bạn có thích bộ phim tối hôm qua không?' }
+          ],
+          practice: {
+            question: 'Chọn dạng quá khứ đúng của "go":',
+            options: ['goed', 'went', 'gone'],
+            answer: 'went'
+          }
+        },
+        {
+          id: 'st-3',
+          stage: 'Giai đoạn 3',
+          days: 'Ngày 17 – 27',
+          title: 'Tương lai, Kế hoạch & So sánh A2',
+          goal: 'Phân biệt kế hoạch dự định với quyết định tức thì, biết so sánh hơn và so sánh nhất.',
+          vocab: [
+            { en: 'plan ahead', ipa: '/plæn əˈhed/', vi: 'lên kế hoạch trước' },
+            { en: 'more convenient', ipa: '/mɔː kənˈviːniənt/', vi: 'tiện lợi hơn' },
+            { en: 'decision', ipa: '/dɪˈsɪʒn/', vi: 'quyết định' }
+          ],
+          sentences: [
+            { en: 'I am going to learn 15 new words every day.', vi: 'Tôi dự định sẽ học 15 từ mới mỗi ngày.' },
+            { en: 'This method is easier and faster than the old one.', vi: 'Phương pháp này dễ và nhanh hơn cách cũ.' }
+          ],
+          practice: {
+            question: 'Câu nào diễn tả dự định đã lên kế hoạch sẵn?',
+            options: ['I am going to travel next month.', 'I go to travel next month.', 'I going travel next month.'],
+            answer: 'I am going to travel next month.'
+          }
+        },
+        {
+          id: 'st-4',
+          stage: 'Giai đoạn 4',
+          days: 'Ngày 28 – 35',
+          title: 'Luyện Đọc hiểu & Nghe Hoạt hình',
+          goal: 'Luyện nghe câu chuyện ngắn, nắm ý chính và phân biệt cụm từ dễ nhầm lẫn.',
+          vocab: [
+            { en: 'give up', ipa: '/ɡɪv ʌp/', vi: 'từ bỏ' },
+            { en: 'give in', ipa: '/ɡɪv ɪn/', vi: 'nhượng bộ / chịu thua' },
+            { en: 'pay attention', ipa: '/peɪ əˈtenʃn/', vi: 'chú ý lắng nghe' }
+          ],
+          sentences: [
+            { en: 'Never give up when learning a new language.', vi: 'Đừng bao giờ bỏ cuộc khi học một ngôn ngữ mới.' },
+            { en: 'Listen carefully and repeat each sentence out loud.', vi: 'Hãy nghe kỹ và lặp lại từng câu thật to.' }
+          ],
+          practice: {
+            question: 'Cụm từ nào có nghĩa là "từ bỏ"?',
+            options: ['give up', 'give in', 'look up'],
+            answer: 'give up'
+          }
+        },
+        {
+          id: 'st-5',
+          stage: 'Giai đoạn 5',
+          days: 'Ngày 36 – 40',
+          title: 'Kỹ năng Viết câu & Đoạn văn B1',
+          goal: 'Kết nối ý mạch lạc bằng because, although, so; viết đoạn văn mô tả trải nghiệm.',
+          vocab: [
+            { en: 'however', ipa: '/haʊˈevə/', vi: 'tuy nhiên' },
+            { en: 'therefore', ipa: '/ˈðeəfɔː/', vi: 'do đó' },
+            { en: 'experience', ipa: '/ɪkˈspɪəriəns/', vi: 'trải nghiệm' }
+          ],
+          sentences: [
+            { en: 'Although it rained heavily, we still went to class on time.', vi: 'Mặc dù trời mưa to, chúng tôi vẫn đến lớp đúng giờ.' },
+            { en: 'I practice speaking every night because I want to be fluent.', vi: 'Tôi luyện nói mỗi tối vì muốn giao tiếp trôi chảy.' }
+          ],
+          practice: {
+            question: 'Từ nối nào chỉ sự tương phản?',
+            options: ['Although', 'Because', 'Therefore'],
+            answer: 'Although'
+          }
+        },
+        {
+          id: 'st-6',
+          stage: 'Giai đoạn 6',
+          days: 'Ngày 41 – 45',
+          title: 'Tổng ôn & Phản xạ Chuẩn B1',
+          goal: 'Hệ thống hóa kiến thức cốt lõi, phản xạ trả lời câu hỏi quen thuộc và tự tin giao tiếp.',
+          vocab: [
+            { en: 'confident', ipa: '/ˈkɒnfɪdənt/', vi: 'tự tin' },
+            { en: 'improve', ipa: '/ɪmˈpruːv/', vi: 'cải thiện' },
+            { en: 'achievement', ipa: '/əˈtʃiːvmənt/', vi: 'thành tựu' }
+          ],
+          sentences: [
+            { en: 'My English has improved a lot over the last six weeks.', vi: 'Tiếng Anh của tôi đã tiến bộ nhiều trong 6 tuần qua.' },
+            { en: 'I feel more confident talking about my work and hobbies.', vi: 'Tôi cảm thấy tự tin hơn khi nói về công việc và sở thích.' }
+          ],
+          practice: {
+            question: 'Từ "improve" có nghĩa tiếng Việt là gì?',
+            options: ['cải thiện', 'trì hoãn', 'nghi ngờ'],
+            answer: 'cải thiện'
+          }
+        }
+      ],
+      topics: [
+        { id: 'tp-1', num: 1, title: 'To Be & Đại từ nhân xưng (I, you, we, they, he, she, it)', category: 'Ngữ pháp', summary: 'Dùng để giới thiệu tên, tuổi, nghề nghiệp, cảm xúc và vị trí trong hiện tại.', tip: 'I đi với am; He/She/It đi với is; We/You/They đi với are.', examples: ['I am a student.', 'They are ready for the lesson.'] },
+        { id: 'tp-2', num: 2, title: 'Thì Hiện tại đơn (Present Simple)', category: 'Ngữ pháp', summary: 'Diễn tả thói quen lặp lại, lịch trình và sự thật hiển nhiên.', tip: 'Chủ ngữ số ít (he, she, it) thêm -s/-es ở động từ thường.', examples: ['She reads books every evening.', 'Water boils at 100 degrees Celsius.'] },
+        { id: 'tp-3', num: 3, title: 'Thì Hiện tại tiếp diễn (Present Continuous)', category: 'Ngữ pháp', summary: 'Diễn tả hành động đang xảy ra ngay lúc nói hoặc kế hoạch sắp tới.', tip: 'Công thức: am/is/are + V-ing.', examples: ['We are practicing English right now.', 'I am meeting my friend at 5 PM.'] },
+        { id: 'tp-4', num: 4, title: 'Giới từ chỉ thời gian In / On / At', category: 'Ngữ pháp', summary: 'Phân biệt mốc thời gian từ rộng đến hẹp.', tip: 'AT + giờ cụ thể; ON + ngày/thứ; IN + tháng/năm/mùa.', examples: ['The class starts at 8:00 AM on Monday.', 'We travel in July.'] },
+        { id: 'tp-5', num: 5, title: 'Từ vựng Gia đình, Công việc & Đời sống', category: 'Từ vựng', summary: 'Nhóm từ vựng A1 nền tảng dùng hằng ngày khi giao tiếp cơ bản.', tip: 'Học theo cụm từ (collocations) thay vì học từ rời rạc.', examples: ['nuclear family', 'part-time job'] },
+        { id: 'tp-6', num: 6, title: 'Mẫu câu Hỏi đường, Mua sắm & Chào hỏi', category: 'Giao tiếp', summary: 'Các câu giao tiếp lịch sự, dễ áp dụng ngay trong đời sống.', tip: 'Dùng "Could you...?" hoặc "Excuse me" để mở đầu lịch sự.', examples: ['Excuse me, where is the nearest station?', 'How much is this notebook?'] }
+      ],
+      ipaList: [
+        { id: 'ipa-1', symbol: '/iː/', sample: 'see', guide: 'Môi hơi mở sang hai bên như đang mỉm cười, lưỡi nâng cao và kéo dài âm.' },
+        { id: 'ipa-2', symbol: '/ɪ/', sample: 'sit', guide: 'Môi thả lỏng, âm ngắn và dứt khoát hơn /iː/.' },
+        { id: 'ipa-3', symbol: '/θ/', sample: 'think', guide: 'Đặt nhẹ đầu lưỡi giữa hai hàm răng trên và dưới, thổi hơi nhẹ ra ngoài.' },
+        { id: 'ipa-4', symbol: '/ð/', sample: 'this', guide: 'Đặt lưỡi giống /θ/ nhưng bật rung dây thanh quản.' },
+        { id: 'ipa-5', symbol: '/ʃ/', sample: 'she', guide: 'Tròn nhẹ môi, đẩy hơi ma sát êm qua mặt lưỡi.' },
+        { id: 'ipa-6', symbol: '/tʃ/', sample: 'teacher', guide: 'Bắt đầu bằng âm bật /t/ rồi chuyển nhanh sang âm /ʃ/.' }
+      ],
+      quizList: [
+        { id: 'qz-1', prompt: 'Nghe từ tiếng Anh và chọn nghĩa đúng:', speak: 'confident', answer: 'tự tin', wrong: ['mệt mỏi', 'chậm chạp'] },
+        { id: 'qz-2', prompt: 'Chọn cụm từ đúng nghĩa "từ bỏ":', speak: 'give up', answer: 'give up', wrong: ['give in', 'turn on'] },
+        { id: 'qz-3', prompt: 'Nghe và chọn từ đúng:', speak: 'experience', answer: 'trải nghiệm', wrong: ['thời tiết', 'giá vé'] }
+      ]
+    };
+
+    let state = loadState();
+    let currentTopicCat = 'all';
+    let currentQuizIndex = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('english_45_app_state_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            score: parsed.score || 0,
+            completedStages: Array.isArray(parsed.completedStages) ? parsed.completedStages : [],
+            stages: Array.isArray(parsed.stages) && parsed.stages.length ? parsed.stages : INITIAL_DATA.stages,
+            topics: Array.isArray(parsed.topics) && parsed.topics.length ? parsed.topics : INITIAL_DATA.topics,
+            ipaList: Array.isArray(parsed.ipaList) && parsed.ipaList.length ? parsed.ipaList : INITIAL_DATA.ipaList,
+            quizList: Array.isArray(parsed.quizList) && parsed.quizList.length ? parsed.quizList : INITIAL_DATA.quizList
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(INITIAL_DATA));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('english_45_app_state_v1', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastText');
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 2400);
+    }
+
+    function addScore(pts) {
+      state.score += pts;
+      saveState();
+      updateScoreUI();
+    }
+
+    function updateScoreUI() {
+      const d = document.getElementById('scoreDesktop');
+      const m = document.getElementById('scoreMobile');
+      if (d) d.textContent = `${state.score} điểm`;
+      if (m) m.textContent = `${state.score} điểm`;
+    }
+
+    function speakEnglish(text) {
+      if (!text || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = 'en-US';
+      const speedEl = document.getElementById('voiceSpeed');
+      utt.rate = speedEl ? parseFloat(speedEl.value) || 0.95 : 0.95;
+      window.speechSynthesis.speak(utt);
+    }
+
+    function switchSection(secName) {
+      ['roadmap', 'topics', 'ipa', 'games', 'admin'].forEach(name => {
+        const el = document.getElementById(`sec-${name}`);
+        if (el) el.classList.toggle('hidden', name !== secName);
+      });
+      document.querySelectorAll('#mainNavBar .nav-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.sec === secName);
+      });
+      if (secName === 'admin') {
+        renderAdminAll();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------- LỘ TRÌNH 45 NGÀY & BÀI HỌC CHI TIẾT ---------- */
+    function renderRoadmap() {
+      const grid = document.getElementById('roadmapGrid');
+      if (!grid) return;
+
+      const total = state.stages.length || 1;
+      const doneCount = state.completedStages.filter(id => state.stages.some(s => s.id === id)).length;
+      const pct = Math.min(100, Math.round((doneCount / total) * 100));
+
+      const progText = document.getElementById('roadmapProgressText');
+      const progBar = document.getElementById('roadmapProgressBar');
+      if (progText) progText.textContent = `${doneCount} / ${total} Giai đoạn`;
+      if (progBar) progBar.style.width = `${pct}%`;
+
+      grid.innerHTML = state.stages.map(st => {
+        const isDone = state.completedStages.includes(st.id);
+        return `
+          <div class="soft-card p-5 flex flex-col justify-between gap-4 border ${isDone ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'}">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="bg-sky-100 text-sky-800 text-xs font-extrabold px-3 py-1 rounded-full">
+                  ${escapeHtml(st.stage)} • ${escapeHtml(st.days)}
+                </span>
+                <span class="text-xs font-bold ${isDone ? 'text-emerald-700' : 'text-slate-500'}">
+                  ${isDone ? '✓ Đã hoàn thành' : 'Đang mở'}
+                </span>
+              </div>
+              <h3 onclick="openStageLesson('${st.id}')" class="text-lg font-black text-slate-900 hover:text-sky-700 cursor-pointer transition">
+                ${escapeHtml(st.title)}
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(st.goal)}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-2">
+              <button onclick="openStageLesson('${st.id}')" class="flex-1 min-w-[120px] px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-play"></i> Vào học ngay
+              </button>
+              <button onclick="toggleStageComplete('${st.id}')" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 ${isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">
+                <i class="fa-solid fa-check"></i> ${isDone ? 'Xong (+50đ)' : 'Hoàn thành'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openStageLesson(stageId) {
+      const st = state.stages.find(item => item.id === stageId);
+      if (!st) return;
+
+      const panel = document.getElementById('stageLessonPanel');
+      if (!panel) return;
+      panel.classList.remove('hidden');
+
+      document.getElementById('lessonStageTag').textContent = `${st.stage} • ${st.days}`;
+      document.getElementById('lessonStageTitle').textContent = st.title;
+      document.getElementById('lessonStageGoal').textContent = st.goal;
+
+      const vocabList = st.vocab && st.vocab.length ? st.vocab : [
+        { en: 'practice every day', ipa: '/ˈpræktɪs ˈevri deɪ/', vi: 'luyện tập mỗi ngày' }
+      ];
+      document.getElementById('lessonVocabList').innerHTML = vocabList.map(v => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-extrabold text-slate-900 text-sm">${escapeHtml(v.en)} <span class="text-xs font-semibold text-sky-700">${escapeHtml(v.ipa || '')}</span></div>
+            <div class="text-xs text-slate-600 mt-0.5">${escapeHtml(v.vi)}</div>
+          </div>
+          <button onclick="speakEnglish('${escapeJs(v.en)}')" class="w-9 h-9 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0" title="Nghe đọc">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+        </div>
+      `).join('');
+
+      const sentList = st.sentences && st.sentences.length ? st.sentences : [
+        { en: 'I am improving my English step by step.', vi: 'Tôi đang cải thiện tiếng Anh từng bước một.' }
+      ];
+      document.getElementById('lessonSentenceList').innerHTML = sentList.map(s => `
+        <div class="p-3.5 rounded-2xl bg-teal-50/60 border border-teal-200/70 flex items-start justify-between gap-3">
+          <div>
+            <div class="font-bold text-slate-900 text-sm">${escapeHtml(s.en)}</div>
+            <div class="text-xs text-slate-600 mt-0.5">${escapeHtml(s.vi)}</div>
+          </div>
+          <button onclick="speakEnglish('${escapeJs(s.en)}')" class="w-9 h-9 rounded-xl bg-teal-100 hover:bg-teal-200 text-teal-800 flex items-center justify-center shrink-0" title="Nghe câu mẫu">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+        </div>
+      `).join('');
+
+      const pr = st.practice || {
+        question: 'Chọn từ đúng để hoàn thành câu: "I ___ English every day."',
+        options: ['study', 'studying', 'studied'],
+        answer: 'study'
+      };
+      document.getElementById('lessonPracticeBox').innerHTML = `
+        <div class="text-xs font-black uppercase text-amber-800">Bài luyện nhanh trong giai đoạn</div>
+        <div class="text-sm font-bold text-slate-900">${escapeHtml(pr.question)}</div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          ${pr.options.map(opt => `
+            <button onclick="checkStagePractice(this, '${escapeJs(opt)}', '${escapeJs(pr.answer)}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-xs font-extrabold text-slate-800 transition">
+              ${escapeHtml(opt)}
+            </button>
+          `).join('')}
+        </div>
+        <div id="stagePracticeFeedback" class="text-xs font-bold pt-1"></div>
+      `;
+
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function checkStagePractice(btn, chosen, correct) {
+      const fb = document.getElementById('stagePracticeFeedback');
+      if (!fb) return;
+      if (chosen === correct) {
+        btn.classList.add('!bg-emerald-600', '!text-white', '!border-emerald-600');
+        fb.className = 'text-xs font-extrabold text-emerald-700 pt-1';
+        fb.textContent = 'Chính xác! +10 điểm thưởng.';
+        addScore(10);
+      } else {
+        btn.classList.add('!bg-rose-100', '!border-rose-400', '!text-rose-800');
+        fb.className = 'text-xs font-extrabold text-rose-700 pt-1';
+        fb.textContent = `Chưa đúng, thử lại nhé! Đáp án đúng là: ${correct}`;
+      }
+    }
+
+    function closeStageLesson() {
+      const panel = document.getElementById('stageLessonPanel');
+      if (panel) panel.classList.add('hidden');
+    }
+
+    function toggleStageComplete(stageId) {
+      const idx = state.completedStages.indexOf(stageId);
+      if (idx === -1) {
+        state.completedStages.push(stageId);
+        addScore(50);
+        showToast('Đã đánh dấu hoàn thành giai đoạn (+50 điểm)!');
+      } else {
+        state.completedStages.splice(idx, 1);
+        showToast('Đã bỏ đánh dấu hoàn thành giai đoạn.');
+      }
+      saveState();
+      renderRoadmap();
+    }
+
+    /* ---------- 38 CHỦ ĐỀ A1–B1 ---------- */
+    function setTopicCategory(cat) {
+      currentTopicCat = cat;
+      document.querySelectorAll('.topic-cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'topic-cat-btn bg-sky-600 text-white px-3.5 py-1.5 rounded-xl text-xs font-extrabold'
+          : 'topic-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-bold';
+      });
+      renderTopicsGrid();
+    }
+
+    function renderTopicsGrid() {
+      const grid = document.getElementById('topicsGrid');
+      if (!grid) return;
+      const kw = (document.getElementById('topicSearchInput')?.value || '').trim().toLowerCase();
+
+      const filtered = state.topics.filter(t => {
+        const matchCat = currentTopicCat === 'all' || t.category === currentTopicCat;
+        const matchKw = !kw || t.title.toLowerCase().includes(kw) || t.summary.toLowerCase().includes(kw);
+        return matchCat && matchKw;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full soft-card p-6 text-center text-sm text-slate-500">Không tìm thấy chủ đề phù hợp.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((t, idx) => `
+        <div onclick="openTopicDetail('${t.id}')" class="soft-card p-5 cursor-pointer flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-black text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg">Chủ đề #${t.num || (idx + 1)}</span>
+              <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">${escapeHtml(t.category)}</span>
+            </div>
+            <h3 class="text-base font-black text-slate-900 leading-snug">${escapeHtml(t.title)}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 line-clamp-2">${escapeHtml(t.summary)}</p>
+          </div>
+          <div class="text-xs font-extrabold text-sky-600 flex items-center gap-1">
+            Mở bài học <i class="fa-solid fa-arrow-right"></i>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openTopicDetail(topicId) {
+      const t = state.topics.find(item => item.id === topicId);
+      if (!t) return;
+      const box = document.getElementById('topicDetailBox');
+      box.classList.remove('hidden');
+      document.getElementById('detailTopicBadge').textContent = t.category;
+      document.getElementById('detailTopicTitle').textContent = t.title;
+      document.getElementById('detailTopicSummary').textContent = t.summary;
+
+      const tipEl = document.getElementById('detailTopicTip');
+      if (t.tip) {
+        tipEl.classList.remove('hidden');
+        tipEl.innerHTML = `<i class="fa-solid fa-lightbulb text-amber-600 mr-1.5"></i> <strong>Ghi nhớ nhanh:</strong> ${escapeHtml(t.tip)}`;
+      } else {
+        tipEl.classList.add('hidden');
+      }
+
+      const exList = t.examples && t.examples.length ? t.examples : ['Practice makes perfect.'];
+      document.getElementById('detailTopicExamples').innerHTML = exList.map(ex => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <span class="text-sm font-bold text-slate-800">${escapeHtml(ex)}</span>
+          <button onclick="speakEnglish('${escapeJs(ex)}')" class="px-2.5 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 text-xs font-bold shrink-0">
+            <i class="fa-solid fa-volume-high"></i> Nghe
+          </button>
+        </div>
+      `).join('');
+
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeTopicDetail() {
+      document.getElementById('topicDetailBox')?.classList.add('hidden');
+    }
+
+    /* ---------- IPA ---------- */
+    function renderIPA() {
+      const grid = document.getElementById('ipaGrid');
+      if (!grid) return;
+      grid.innerHTML = state.ipaList.map(item => `
+        <div class="soft-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl font-black text-sky-700 bg-sky-50 px-3.5 py-1 rounded-2xl">${escapeHtml(item.symbol)}</span>
+            <button onclick="speakEnglish('${escapeJs(item.sample)}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5">
+              <i class="fa-solid fa-volume-high"></i> Nghe "${escapeHtml(item.sample)}"
+            </button>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(item.guide)}</p>
+        </div>
+      `).join('');
+    }
+
+    /* ---------- ĐỐ VUI ---------- */
+    function loadNextQuiz() {
+      if (!state.quizList.length) return;
+      currentQuizIndex = (currentQuizIndex + 1) % state.quizList.length;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      if (!box || !state.quizList.length) return;
+      const q = state.quizList[currentQuizIndex % state.quizList.length];
+      const choices = shuffleArray([q.answer, ...(q.wrong || [])]);
+
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase text-sky-700">Câu hỏi #${currentQuizIndex + 1}</span>
+          ${q.speak ? `
+            <button onclick="speakEnglish('${escapeJs(q.speak)}')" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold flex items-center gap-1.5">
+              <i class="fa-solid fa-volume-high"></i> Nghe phát âm "${escapeHtml(q.speak)}"
+            </button>
+          ` : ''}
+        </div>
+        <div class="text-base sm:text-lg font-black text-slate-900">${escapeHtml(q.prompt)}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          ${choices.map(c => `
+            <button onclick="answerQuiz(this, '${escapeJs(c)}', '${escapeJs(q.answer)}')" class="p-3 rounded-xl bg-white hover:bg-sky-100 border border-sky-200 text-sm font-extrabold text-slate-800 transition text-left">
+              ${escapeHtml(c)}
+            </button>
+          `).join('')}
+        </div>
+        <div id="quizFeedback" class="text-sm font-extrabold"></div>
+      `;
+    }
+
+    function answerQuiz(btn, chosen, correct) {
+      const fb = document.getElementById('quizFeedback');
+      if (!fb) return;
+      if (chosen === correct) {
+        btn.classList.add('!bg-emerald-600', '!text-white', '!border-emerald-600');
+        fb.className = 'text-sm font-extrabold text-emerald-700';
+        fb.textContent = 'Đúng rồi! Bạn nhận được +15 điểm.';
+        addScore(15);
+      } else {
+        btn.classList.add('!bg-rose-100', '!border-rose-400', '!text-rose-800');
+        fb.className = 'text-sm font-extrabold text-rose-700';
+        fb.textContent = `Chưa chính xác. Đáp án đúng là: ${correct}`;
+      }
+    }
+
+    /* ---------- ADMIN DASHBOARD ---------- */
+    function switchAdminTab(tabId) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.toggle('hidden', p.id !== tabId));
+      document.querySelectorAll('.admin-tab-btn').forEach(b => {
+        const active = b.dataset.atab === tabId;
+        b.className = active
+          ? 'admin-tab-btn bg-rose-600 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold'
+          : 'admin-tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold';
+      });
+    }
+
+    function renderAdminAll() {
+      document.getElementById('adminStagesList').innerHTML = state.stages.map(s => `
+        <div class="p-3.5 bg-white flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-extrabold text-slate-900">${escapeHtml(s.stage)} (${escapeHtml(s.days)}) — ${escapeHtml(s.title)}</div>
+            <div class="text-xs text-slate-500">${escapeHtml(s.goal)}</div>
+          </div>
+          <button onclick="deleteStage('${s.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold shrink-0">
+            <i class="fa-solid fa-trash"></i> Xóa
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('adminTopicsList').innerHTML = state.topics.map(t => `
+        <div class="p-3.5 bg-white flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-extrabold text-slate-900">${escapeHtml(t.title)} <span class="text-xs text-teal-700">[${escapeHtml(t.category)}]</span></div>
+            <div class="text-xs text-slate-500">${escapeHtml(t.summary)}</div>
+          </div>
+          <button onclick="deleteTopic('${t.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold shrink-0">
+            <i class="fa-solid fa-trash"></i> Xóa
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('adminIpaList').innerHTML = state.ipaList.map(i => `
+        <div class="p-3.5 bg-white flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-extrabold text-slate-900">${escapeHtml(i.symbol)} — "${escapeHtml(i.sample)}"</div>
+            <div class="text-xs text-slate-500">${escapeHtml(i.guide)}</div>
+          </div>
+          <button onclick="deleteIPA('${i.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold shrink-0">
+            <i class="fa-solid fa-trash"></i> Xóa
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('adminQuizList').innerHTML = state.quizList.map(q => `
+        <div class="p-3.5 bg-white flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-extrabold text-slate-900">${escapeHtml(q.prompt)}</div>
+            <div class="text-xs text-emerald-700 font-bold">Đáp án: ${escapeHtml(q.answer)}</div>
+          </div>
+          <button onclick="deleteQuiz('${q.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold shrink-0">
+            <i class="fa-solid fa-trash"></i> Xóa
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function handleAddStage(e) {
+      e.preventDefault();
+      const stage = document.getElementById('newStageName').value.trim();
+      const days = document.getElementById('newStageDays').value.trim();
+      const title = document.getElementById('newStageTitle').value.trim();
+      const goal = document.getElementById('newStageGoal').value.trim();
+      state.stages.push({
+        id: 'st-' + Date.now(),
+        stage,
+        days,
+        title,
+        goal,
+        vocab: [{ en: 'new milestone', ipa: '/njuː ˈmaɪlstəʊn/', vi: 'cột mốc mới' }],
+        sentences: [{ en: `I am working on ${title}.`, vi: `Tôi đang học ${title}.` }],
+        practice: { question: `Bạn đang học phần nào: ${title}?`, options: [stage, 'Chưa bắt đầu', 'Đã bỏ qua'], answer: stage }
+      });
+      saveState();
+      renderRoadmap();
+      renderAdminAll();
+      e.target.reset();
+      showToast('Đã thêm giai đoạn mới!');
+    }
+
+    function deleteStage(id) {
+      state.stages = state.stages.filter(s => s.id !== id);
+      saveState();
+      renderRoadmap();
+      renderAdminAll();
+      showToast('Đã xóa giai đoạn.');
+    }
+
+    function handleAddTopic(e) {
+      e.preventDefault();
+      const title = document.getElementById('newTopicTitle').value.trim();
+      const category = document.getElementById('newTopicCat').value;
+      const tip = document.getElementById('newTopicTip').value.trim();
+      const summary = document.getElementById('newTopicSummary').value.trim();
+      state.topics.push({
+        id: 'tp-' + Date.now(),
+        num: state.topics.length + 1,
+        title,
+        category,
+        tip,
+        summary,
+        examples: [title]
+      });
+      saveState();
+      renderTopicsGrid();
+      renderAdminAll();
+      e.target.reset();
+      showToast('Đã thêm chủ đề mới!');
+    }
+
+    function deleteTopic(id) {
+      state.topics = state.topics.filter(t => t.id !== id);
+      saveState();
+      renderTopicsGrid();
+      renderAdminAll();
+      showToast('Đã xóa chủ đề.');
+    }
+
+    function handleAddIPA(e) {
+      e.preventDefault();
+      const symbol = document.getElementById('newIpaSymbol').value.trim();
+      const sample = document.getElementById('newIpaSample').value.trim();
+      const guide = document.getElementById('newIpaGuide').value.trim();
+      state.ipaList.push({ id: 'ipa-' + Date.now(), symbol, sample, guide });
+      saveState();
+      renderIPA();
+      renderAdminAll();
+      e.target.reset();
+      showToast('Đã thêm âm IPA mới!');
+    }
+
+    function deleteIPA(id) {
+      state.ipaList = state.ipaList.filter(i => i.id !== id);
+      saveState();
+      renderIPA();
+      renderAdminAll();
+      showToast('Đã xóa âm IPA.');
+    }
+
+    function handleAddQuiz(e) {
+      e.preventDefault();
+      const prompt = document.getElementById('newQuizPrompt').value.trim();
+      const speak = document.getElementById('newQuizSpeak').value.trim();
+      const answer = document.getElementById('newQuizCorrect').value.trim();
+      const w1 = document.getElementById('newQuizWrong1').value.trim();
+      const w2 = document.getElementById('newQuizWrong2').value.trim();
+      state.quizList.push({ id: 'qz-' + Date.now(), prompt, speak, answer, wrong: [w1, w2] });
+      saveState();
+      renderQuiz();
+      renderAdminAll();
+      e.target.reset();
+      showToast('Đã thêm câu hỏi đố vui!');
+    }
+
+    function deleteQuiz(id) {
+      state.quizList = state.quizList.filter(q => q.id !== id);
+      saveState();
+      renderQuiz();
+      renderAdminAll();
+      showToast('Đã xóa câu hỏi.');
+    }
+
+    function resetDefaultData() {
+      state = JSON.parse(JSON.stringify(INITIAL_DATA));
+      saveState();
+      updateScoreUI();
+      renderRoadmap();
+      renderTopicsGrid();
+      renderIPA();
+      renderQuiz();
+      renderAdminAll();
+      showToast('Đã khôi phục toàn bộ dữ liệu gốc.');
+    }
+
+    /* ---------- TIỆN ÍCH ---------- */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeJs(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateScoreUI();
+      renderRoadmap();
+      renderTopicsGrid();
+      renderIPA();
+      renderQuiz();
+      renderAdminAll();
+    });
+  </script>
+</body>
+</html>
